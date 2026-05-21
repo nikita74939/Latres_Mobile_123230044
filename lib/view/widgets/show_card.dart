@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../model/show_model.dart';
 
+// Widget reusable untuk menampilkan satu item show dalam bentuk kartu poster.
 class ShowCard extends StatelessWidget {
   const ShowCard({
     super.key,
@@ -8,32 +9,40 @@ class ShowCard extends StatelessWidget {
     required this.onTap,
   });
 
+  // Data show yang akan ditampilkan di kartu.
   final ShowModel show;
+
+  // Callback saat kartu ditekan, biasanya untuk pindah ke halaman detail.
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    // GestureDetector membuat seluruh kartu bisa ditekan.
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        // Tampilan dasar kartu: warna gelap dan sudut membulat.
         decoration: BoxDecoration(
           color: const Color(0xFF1E1E1E),
           borderRadius: BorderRadius.circular(12),
         ),
+        // Memotong isi kartu agar gambar mengikuti border radius.
         clipBehavior: Clip.hardEdge,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Poster image
+            // Area poster mengambil porsi lebih besar dari info teks.
             Expanded(
               flex: 3,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
+                  // Jika image tersedia, tampilkan poster dari URL.
                   show.image != null
                       ? Image.network(
                           show.image!,
                           fit: BoxFit.cover,
+                          // Loading builder menampilkan spinner selama gambar dimuat.
                           loadingBuilder: (context, child, progress) {
                             if (progress == null) return child;
                             return Container(
@@ -46,19 +55,21 @@ class ShowCard extends StatelessWidget {
                               ),
                             );
                           },
+                          // Jika gambar gagal dimuat, tampilkan placeholder ikon TV.
                           errorBuilder: (_, __, ___) => Container(
                             color: const Color(0xFF2A2A2A),
                             child: const Icon(Icons.tv,
                                 color: Colors.white38, size: 40),
                           ),
                         )
+                      // Placeholder ketika show tidak memiliki gambar.
                       : Container(
                           color: const Color(0xFF2A2A2A),
                           child: const Icon(Icons.tv,
                               color: Colors.white38, size: 40),
                         ),
 
-                  // Rating badge
+                  // Badge rating ditempatkan di kanan atas poster.
                   Positioned(
                     top: 8,
                     right: 8,
@@ -66,7 +77,7 @@ class ShowCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 3),
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.7),
+                        color: Colors.black.withValues(alpha: 0.7),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Row(
@@ -76,6 +87,7 @@ class ShowCard extends StatelessWidget {
                               color: Colors.amber, size: 12),
                           const SizedBox(width: 3),
                           Text(
+                            // Rating ditampilkan satu angka desimal; jika null tampilkan N/A.
                             show.rating != null
                                 ? show.rating!.toStringAsFixed(1)
                                 : 'N/A',
@@ -93,12 +105,11 @@ class ShowCard extends StatelessWidget {
               ),
             ),
 
-            // Info
+            // Area informasi berisi judul dan genre pertama.
             Expanded(
               flex: 1,
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -111,8 +122,10 @@ class ShowCard extends StatelessWidget {
                         fontSize: 12,
                       ),
                       maxLines: 2,
+                      // Ellipsis mencegah judul panjang merusak layout kartu.
                       overflow: TextOverflow.ellipsis,
                     ),
+                    // Genre hanya ditampilkan jika list genre tidak kosong.
                     if (show.genres.isNotEmpty)
                       Text(
                         show.genres.first,

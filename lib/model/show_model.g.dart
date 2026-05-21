@@ -1,4 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// File ini dibuat oleh hive_generator dari anotasi di show_model.dart.
+// Jika struktur model berubah, jalankan build_runner untuk membuat ulang file ini.
 
 part of 'show_model.dart';
 
@@ -8,14 +10,19 @@ part of 'show_model.dart';
 
 class ShowModelAdapter extends TypeAdapter<ShowModel> {
   @override
+  // typeId harus sama dengan @HiveType(typeId: 0) di ShowModel.
   final int typeId = 0;
 
   @override
+  // Membaca data biner dari Hive lalu mengubahnya kembali menjadi ShowModel.
   ShowModel read(BinaryReader reader) {
+    // Jumlah field yang tersimpan di dalam object Hive.
     final numOfFields = reader.readByte();
+    // Map fields menyimpan pasangan nomor field dan nilai field.
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
+    // Membentuk ShowModel sesuai urutan @HiveField di show_model.dart.
     return ShowModel(
       id: fields[0] as int,
       name: fields[1] as String,
@@ -30,8 +37,10 @@ class ShowModelAdapter extends TypeAdapter<ShowModel> {
   }
 
   @override
+  // Menulis objek ShowModel menjadi data biner agar bisa disimpan Hive.
   void write(BinaryWriter writer, ShowModel obj) {
     writer
+      // Ada 9 field yang akan disimpan: index 0 sampai 8.
       ..writeByte(9)
       ..writeByte(0)
       ..write(obj.id)
@@ -54,9 +63,11 @@ class ShowModelAdapter extends TypeAdapter<ShowModel> {
   }
 
   @override
+  // hashCode menggunakan typeId agar adapter bisa dibandingkan oleh Hive.
   int get hashCode => typeId.hashCode;
 
   @override
+  // Dua adapter dianggap sama jika memiliki typeId yang sama.
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ShowModelAdapter &&

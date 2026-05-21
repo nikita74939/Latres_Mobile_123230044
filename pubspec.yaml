@@ -1,28 +1,62 @@
+# Nama package Flutter. Biasanya memakai huruf kecil dan underscore.
 name: latres_mobile
+
+# Deskripsi singkat project.
 description: Latihan Responsi - TV Show App
+
+# none berarti package ini tidak akan dipublish ke pub.dev.
 publish_to: 'none'
+
+# Format versi: versi aplikasi + build number.
 version: 1.0.0+1
 
+# Batas versi Dart SDK yang didukung project ini.
 environment:
   sdk: '>=3.0.0 <4.0.0'
 
+# Dependencies adalah package yang dibutuhkan saat aplikasi berjalan.
 dependencies:
+  # SDK Flutter wajib ada untuk project Flutter.
   flutter:
     sdk: flutter
-  get: ^4.6.6
+
+  # GetX dipakai untuk routing, dependency injection, dan state management.
+  get: ^4.7.3
+
+  # http dipakai untuk mengambil data dari API TVMaze.
   http: ^1.2.0
+
+  # shared_preferences dipakai untuk menyimpan sesi login sederhana.
   shared_preferences: ^2.2.2
+
+  # hive adalah database lokal ringan untuk menyimpan favorit.
   hive: ^2.2.3
+
+  # hive_flutter menambahkan integrasi Hive dengan Flutter.
   hive_flutter: ^1.1.0
+
+  # cached_network_image bisa dipakai untuk cache gambar dari internet.
   cached_network_image: ^3.3.1
+
+  # flutter_html bisa dipakai untuk merender teks HTML dari API.
   flutter_html: ^3.0.0
 
+# Dev dependencies hanya dipakai saat development, testing, atau generate code.
 dev_dependencies:
+  # Package testing bawaan Flutter.
   flutter_test:
     sdk: flutter
+
+  # Generator adapter Hive berdasarkan anotasi @HiveType dan @HiveField.
   hive_generator: ^2.0.1
+
+  # build_runner menjalankan generator seperti hive_generator.
   build_runner: ^2.4.8
+
+  # Aturan lint untuk menjaga kualitas dan konsistensi kode Flutter.
   flutter_lints: ^3.0.0
 
+# Konfigurasi khusus Flutter.
 flutter:
+  # true agar aplikasi bisa memakai ikon Material bawaan Flutter.
   uses-material-design: true

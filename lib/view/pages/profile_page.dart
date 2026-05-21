@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controller/auth_controller.dart';
 
+// Halaman profil menampilkan username, pesan praktikum, dan tombol logout.
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // AuthController menyediakan username aktif dan fungsi logout.
     final AuthController authCtrl = Get.find<AuthController>();
 
     return Scaffold(
@@ -30,7 +32,7 @@ class ProfilePage extends StatelessWidget {
           children: [
             const SizedBox(height: 20),
 
-            // Avatar
+            // Avatar statis berbentuk lingkaran.
             Container(
               width: 90,
               height: 90,
@@ -43,7 +45,7 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
 
-            // Username
+            // Username dibungkus Obx agar otomatis update jika state berubah.
             Obx(() => Text(
                   authCtrl.username.value.isNotEmpty
                       ? authCtrl.username.value
@@ -57,7 +59,7 @@ class ProfilePage extends StatelessWidget {
 
             const SizedBox(height: 36),
 
-            // Kesan & Pesan card
+            // Card untuk menampilkan kesan dan pesan praktikum.
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -68,12 +70,12 @@ class ProfilePage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
+                  const Row(
                     children: [
-                      const Icon(Icons.chat_bubble_outline,
+                      Icon(Icons.chat_bubble_outline,
                           color: Color(0xFFE50914), size: 20),
-                      const SizedBox(width: 8),
-                      const Text(
+                      SizedBox(width: 8),
+                      Text(
                         'Kesan & Pesan',
                         style: TextStyle(
                           color: Colors.white,
@@ -123,12 +125,13 @@ class ProfilePage extends StatelessWidget {
             ),
             const SizedBox(height: 32),
 
-            // Logout button
+            // Tombol logout membuka dialog konfirmasi terlebih dahulu.
             SizedBox(
               width: double.infinity,
               height: 50,
               child: ElevatedButton.icon(
                 onPressed: () {
+                  // Get.dialog menampilkan popup tanpa perlu context Navigator.
                   Get.dialog(
                     AlertDialog(
                       backgroundColor: const Color(0xFF1E1E1E),
@@ -146,6 +149,7 @@ class ProfilePage extends StatelessWidget {
                         ),
                         ElevatedButton(
                           onPressed: () {
+                            // Tutup dialog lalu jalankan logout.
                             Get.back();
                             authCtrl.logout();
                           },
